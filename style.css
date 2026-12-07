@@ -1,0 +1,188 @@
+   @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Cairo', sans-serif;
+}
+
+body {
+  direction: rtl;
+  min-height: 100vh;
+  /* background: radial-gradient(circle at top right, #1b4332 0%, #0c2620 55%, #071713 100%); */
+  background-image:
+    linear-gradient(135deg, rgba(10, 36, 30, 0.944), rgba(13, 43, 36, 0.851)),
+    url("photo-1542816417-0983c9c9ad53.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #ffffff;
+  padding: 28px 16px;
+}
+
+#container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  color: #D4AF37;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+h2{
+  text-align: center;
+  color: #898268;
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 20px;
+
+}
+
+/* صندوق البحث */
+.enter {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(24, 52, 44, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.enter input {
+  flex: 1 1 20px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: rgba(11, 31, 26, 0.8);
+  color: #817a61;
+  font-size: 15.2px;
+  outline: none;
+}
+
+.enter input:focus {
+   border: 2px solid rgba(212, 175, 55, 0.35);
+  border-color: #e6c656;
+}
+
+#submit {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e6c656, #D4AF37);
+  color: #0c2620;
+  /* font-weight: 800; */
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#submit:hover {
+  filter: brightness(1.06);
+
+}
+#submit span.material-symbols-outlined {
+  font-size: 19.2px;
+  color: #0c2620;
+  margin-left:15px;
+  margin-top:3px;
+  margin-bottom:-3px;
+  
+}
+
+/* بطاقة التواريخ والطريقة */
+.date {
+  background: rgba(24, 52, 44, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 18px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+span.material-symbols-outlined {
+  display: inline;
+  font-size: 19.2px;
+  color: #D4AF37;
+  margin-left: 3px;
+}
+#icon {
+  display: block;
+  font-size: 40px;
+  text-align: center;
+  color: #D4AF37;
+  margin-bottom: 10px;
+}
+.date p {
+  color:#817a61;
+  font-size: 15.68px;
+}
+
+.date strong {
+  color: #D4AF37;
+}
+
+/* شبكة بطاقات المواقيت */
+.tidy {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: rgba(24, 52, 44, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 18px;
+  padding: 18px 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card:hover{
+  background-color: rgba(88, 126, 114, 0.72);
+}
+
+.nameofprayer {
+  color: #D4AF37;
+  font-weight: 700;
+  font-size: 17.28px;
+}
+
+.card > div:last-child {
+  font-size: 19.2px;
+  font-weight: 800;
+  color:#817a61;
+}
+
+/* رسالة الخطأ */
+.err {
+  background: rgba(59, 37, 37, 0.75);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  color: #fecaca;
+  padding: 14px;
+  border-radius: 14px;
+  text-align: center;
+  font-weight: 600;
+}
+@media (max-width: 480px) {
+  #container {
+    width: 95%;
+  }
+  .enter input {
+    flex:auto;
+  }
+  #submit {
+    width: 100%;
+  }
+}
