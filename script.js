@@ -15,10 +15,23 @@ async function getprayertime() {
         time.innerHTML=`<div class="err">الرّجاء إدخال الدّولة والمدينة </div>`
         return; 
 }
-    try{
-        const url=`https://nominatim.openstreetmap.org/search?city=${encodeURIComponent(ci)}&country=${encodeURIComponent(co)}&format=json&addressdetails=1&limit=1`
-        const  resp  = await fetch(url) 
-        const  json  = await resp.json()
+ 
+    try{ 
+    const geoUrl = `https://nominatim.openstreetmap.org/search?city=${encodeURIComponent(ci)}&country=${encodeURIComponent(co)}&format=json&addressdetails=1&limit=1`;
+    const geoResp = await fetch(geoUrl);
+    const geoData = await geoResp.json();
+
+    if (!geoData || geoData.length === 0) {
+      throw new Error("لم يتم العثور على هذا المكان، تأكد من كتابةأو صحّة بيانات المدينة والدولة");
+    }
+
+    const lat = geoData[0].lat;
+    const lon = geoData[0].lon;
+
+    const timingsUrl = `https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=4`;
+    const resp= await fetch(timingsUrl);
+    const json = await resp.json();
+       
          if(json.code!==200 ||!json.data)
             throw new Error("حدث خطأ في العثور على البيانات");
          
@@ -50,11 +63,11 @@ async function getprayertime() {
             }
           time.innerHTML=`<div class="date">
           <div><p><span class="material-symbols-outlined">
-             bedtime</span><strong>التاريخ الهجري :</strong> ${hijri.weekday.ar},${hijri.day} ${hijri.month.ar} ${hijri.year} ه (${hijri.date}) </p></div> 
+             bedtime</span><strong>التاريخ الهجري :</strong> ${hijri.weekday.ar},${hijri.day} ${hijri.month.ar} ${hijri.year} هـ </p></div> 
           <div><p><span class="material-symbols-outlined">
-          calendar_today</span><strong>التاريخ الميلادي :</strong> ${gregorian.weekday.en} </p></div> 
+          calendar_today</span><strong>التاريخ الميلادي :</strong> ${Number(gregorian.day)} ${gregorian.month.en}   ${gregorian.year}   </p></div> 
           <div><p><span class="material-symbols-outlined">
-           location_on</span><strong> المكان :</strong> ${date.method?.name||" سوريا | حمص  "} </p></div>  
+           location_on</span><strong> المكان :</strong>${ci},${co}</p></div>  
           </div>
           <div class="tidy">${cardsHtml}</div>
           `
@@ -65,3 +78,6 @@ async function getprayertime() {
     }
 submit.addEventListener("click", getprayertime) 
  getprayertime ();
+
+
+
