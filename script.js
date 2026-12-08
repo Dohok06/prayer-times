@@ -11,12 +11,12 @@ async function getprayertime() {
     const co=country.value.trim() 
     const ci=city.value.trim()
      
-    if(!co||!ci || co!=="Syria" || ci!=="homs"){
+    if(!co||!ci){
         time.innerHTML=`<div class="err">الرّجاء إدخال الدّولة والمدينة </div>`
         return; 
 }
     try{
-        const url=`https://api.aladhan.com/v1/timingsByCity?city=homs&country=Syria&method=4`
+        const url=`https://nominatim.openstreetmap.org/search?city=${encodeURIComponent(ci)}&country=${encodeURIComponent(co)}&format=json&addressdetails=1&limit=1`
         const  resp  = await fetch(url) 
         const  json  = await resp.json()
          if(json.code!==200 ||!json.data)
